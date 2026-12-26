@@ -1,0 +1,3 @@
+{% extends "tasks/base.html" %}{% block body %}<h1>Your app is live.</h1><p>Add a task. It is saved in your own database.</p>
+<form method="post" action="/tasks">{% csrf_token %}<input name="title" maxlength="200" placeholder="What needs doing?" aria-label="New task" required><button>Add</button></form>
+<ul>{% for task in tasks %}<li{% if task.done %} class="done"{% endif %}><form method="post" action="/tasks/{{ task.id }}/done">{% csrf_token %}<button>{{ task.title }}</button></form></li>{% endfor %}</ul>{% endblock %}
